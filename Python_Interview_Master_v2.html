@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python Interview Master</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#eef2f7}
+header{background:#1e40af;color:#fff;padding:16px;text-align:center}
+.container{max-width:900px;margin:auto;padding:16px}
+.card{background:#fff;border-radius:10px;padding:16px;margin-bottom:16px;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+button{padding:10px 16px;border:none;border-radius:8px;background:#2563eb;color:white;cursor:pointer}
+.topic{display:block;width:100%;margin:8px 0;text-align:left}
+.option{display:block;border:1px solid #ccc;border-radius:8px;padding:10px;margin:8px 0}
+.progress{height:16px;background:#ddd;border-radius:8px;overflow:hidden}
+.bar{height:100%;background:#22c55e;width:0%}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header><h2>🐍 Python Interview Master</h2></header>
+<div class="container">
+<div id="home" class="card">
+<h3>Select Topic</h3>
+<button class="topic" onclick="loadTopic('variables')">Variables & Data Types</button>
+<button class="topic" disabled>Operators (Coming)</button>
+<button class="topic" disabled>Strings (Coming)</button>
+<button class="topic" disabled>Lists (Coming)</button>
+<div class="progress"><div id="bar" class="bar"></div></div>
+<p id="stats">Progress: 0%</p>
+</div>
+
+<div id="quiz" class="card hidden">
+<h3 id="title"></h3>
+<div id="q"></div>
+<div id="opts"></div>
+<button onclick="submitAns()">Submit</button>
+<button onclick="nextQ()">Next</button>
+<p id="msg"></p>
+</div>
+</div>
+<script>
+const bank={
+variables:[
+{q:"Which is a valid variable name?",o:["2value","value_2","value-2","class"],a:1,e:"Identifiers can't start with digits, contain '-' or use keywords."},
+{q:"Type of x=10?",o:["float","int","str","bool"],a:1,e:"10 is an integer."},
+{q:"Which is immutable?",o:["List","Dictionary","Tuple","Set"],a:2,e:"Tuple is immutable."},
+{q:"Which is mutable?",o:["String","Tuple","List","Integer"],a:2,e:"Lists are mutable."},
+{q:"Function returning datatype?",o:["typeof()","type()","datatype()","object()"],a:1,e:"type() returns the object's type."},
+{q:"Boolean values are:",o:["Yes/No","1/0","True/False","On/Off"],a:2,e:"Python uses True and False."},
+{q:"None has type:",o:["Null","None","NoneType","Void"],a:2,e:"type(None) is NoneType."},
+{q:"Python is:",o:["Statically typed","Dynamically typed","Compiled only","Strongly declared"],a:1,e:"Variable types are determined at runtime."}
+]};
+let topic=[],i=0,score=0,answered=0;
+function loadTopic(t){topic=bank[t];i=0;score=0;answered=0;home.classList.add('hidden');quiz.classList.remove('hidden');render();}
+function render(){
+let x=topic[i];
+title.innerText=`Question ${i+1} of ${topic.length}`;
+q.innerHTML="<b>"+x.q+"</b>";
+opts.innerHTML="";
+msg.innerHTML="";
+x.o.forEach((v,n)=>opts.innerHTML+=`<label class="option"><input type="radio" name="a" value="${n}"> ${String.fromCharCode(65+n)}. ${v}</label>`);
+}
+function submitAns(){
+let s=document.querySelector("input[name=a]:checked");
+if(!s){alert("Select an option");return;}
+answered++;
+let a=+s.value;
+if(a===topic[i].a){score++;msg.innerHTML="✅ Correct<br>"+topic[i].e;}
+else{msg.innerHTML=`❌ Correct: ${String.fromCharCode(65+topic[i].a)}<br>${topic[i].e}`;}
+}
+function nextQ(){
+if(i<topic.length-1){i++;render();}
+else{
+let pct=Math.round(score/topic.length*100);
+document.getElementById("bar").style.width=pct+"%";
+document.getElementById("stats").innerText=`Progress: ${pct}%`;
+quiz.innerHTML=`<h2>Finished!</h2><p>Score: ${score}/${topic.length}</p><button onclick="location.reload()">Back to Home</button>`;
+home.classList.remove('hidden');
+}
+}
+</script>
+</body>
+</html>
